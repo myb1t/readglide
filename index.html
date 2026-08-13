@@ -1,1 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReadGlide — Auto-Scroll Reading</title>
+    <style>
+        /* ===== Базовые стили ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0b0e14;
+            color: #e8edf5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            padding: 32px 0 20px;
+            border-bottom: 1px solid #1e2630;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #6c8cff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: #8a9bb5;
+        }
+
+        .badge {
+            background: #1e2630;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #a8b9d0;
+            border: 1px solid #2a3340;
+        }
+
+        .badge strong {
+            color: #6c8cff;
+        }
+
+        /* ===== Герой ===== */
+        .hero {
+            padding: 70px 0 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #6c8cff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 20px auto 0;
+            font-size: 20px;
+            color: #9aadc9;
+        }
+
+        .hero .sub {
+            margin-top: 12px;
+            font-size: 17px;
+            color: #6a7d99;
+        }
+
+        /* ===== Секции ===== */
+        section {
+            padding: 60px 0;
+            border-top: 1px solid #1a212a;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: #9aadc9;
+            font-size: 18px;
+            margin-bottom: 36px;
+        }
+
+        /* ===== Карточки функций ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #11181f;
+            border: 1px solid #1e2630;
+            border-radius: 18px;
+            padding: 28px 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #3a4a60;
+            transform: translateY(-4px);
+        }
+
+        .card .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #9aadc9;
+            line-height: 1.5;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .card ul li {
+            font-size: 14px;
+            color: #b0c3dd;
+            padding: 4px 0 4px 24px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #6c8cff;
+            font-size: 13px;
+        }
+
+        /* ===== Как работает ===== */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px 12px;
+            background: #11181f;
+            border-radius: 16px;
+            border: 1px solid #1e2630;
+        }
+
+        .step .num {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            line-height: 44px;
+            border-radius: 50%;
+            background: #1a2635;
+            color: #6c8cff;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step h4 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: #9aadc9;
+        }
+
+        /* ===== Подвал ===== */
+        footer {
+            border-top: 1px solid #1a212a;
+            padding: 40px 0;
+            text-align: center;
+            color: #6a7d99;
+            font-size: 15px;
+        }
+
+        footer a {
+            color: #8aa0c0;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #b0c8e8;
+        }
+
+        /* ===== Адаптив ===== */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+            .hero p {
+                font-size: 17px;
+            }
+            .section-title {
+                font-size: 27px;
+            }
+            header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            .grid-2,
+            .grid-3,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== ШАПКА ===== -->
+        <header>
+            <div class="logo">Read<span>Glide</span></div>
+            <div class="badge">
+                ⚡ <strong>Auto-Scroll</strong> &bull; v1.0
+            </div>
+        </header>
+
+        <!-- ===== ГЕРОЙ ===== -->
+        <section class="hero">
+            <h1>
+                Read books effortlessly<br />
+                with <span class="highlight">auto‑scroll</span>
+            </h1>
+            <p>
+                Adjust speed, track progress, and enjoy comfortable reading.
+                Perfect for commuting, relaxing, or speed reading.
+            </p>
+            <div class="sub">
+                Tap to pause &bull; Swipe to adjust &bull; Resume where you left off
+            </div>
+        </section>
+
+        <!-- ===== 1. SMART AUTO-SCROLL ===== -->
+        <section>
+            <h2 class="section-title">⚡ Smart Auto‑Scroll</h2>
+            <p class="section-desc">
+                Smooth, intelligent scrolling that puts you in control.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🎚️</span>
+                    <h3>Adjustable Speed</h3>
+                    <p>Set the perfect pace with a simple swipe — up to speed up, down to slow down.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">👆</span>
+                    <h3>Tap to Pause</h3>
+                    <p>Tap anywhere to pause or resume reading instantly. Never miss a word.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🔄</span>
+                    <h3>Real‑time Control</h3>
+                    <p>Swipe up/down to change speed on the fly without opening menus.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 2. READING PROGRESS ===== -->
+        <section>
+            <h2 class="section-title">📊 Reading Progress Tracking</h2>
+            <p class="section-desc">Always know where you are — and never lose your place.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">📈</span>
+                    <h3>Visual Progress</h3>
+                    <p>Clear percentage indicator shows exactly how much you've read.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">💾</span>
+                    <h3>Auto‑Save</h3>
+                    <p>Your position is saved automatically every 5 seconds.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">📍</span>
+                    <h3>Resume Instantly</h3>
+                    <p>Open the book and continue right where you stopped — no searching.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. CUSTOMIZE ===== -->
+        <section>
+            <h2 class="section-title">🎨 Customize Your Experience</h2>
+            <p class="section-desc">Make reading comfortable for your eyes and your style.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🔤</span>
+                    <h3>Font Size</h3>
+                    <p>Adjust from 20 to 50 points. Perfect for any eyesight.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🌙</span>
+                    <h3>Light / Dark Themes</h3>
+                    <p>Choose the mode that suits your environment and reduces eye strain.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🧘</span>
+                    <h3>Minimalist Design</h3>
+                    <p>Clean, distraction‑free interface. Just you and the text.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. BOOK MANAGEMENT ===== -->
+        <section>
+            <h2 class="section-title">📚 Book Management</h2>
+            <p class="section-desc">Import, organise, and delete books with ease.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">📁</span>
+                    <h3>Import from Files</h3>
+                    <p>Add books directly from the Files app — tap and open.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">📄</span>
+                    <h3>Formats Supported</h3>
+                    <p>Works with <strong>TXT</strong>, <strong>PDF</strong>, and <strong>FB2</strong>.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🗑️</span>
+                    <h3>Delete with Swipe</h3>
+                    <p>Remove books quickly with a simple swipe gesture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 5. HOW IT WORKS ===== -->
+        <section>
+            <h2 class="section-title">🚀 How It Works</h2>
+            <p class="section-desc">Five simple steps to better reading.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <h4>Import</h4>
+                    <p>From documents, URL, or clipboard</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <h4>Start</h4>
+                    <p>Book opens with smooth scrolling</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <h4>Control</h4>
+                    <p>Swipe up/down to adjust speed</p>
+                </div>
+                <div class="step">
+                    <div class="num">4</div>
+                    <h4>Pause</h4>
+                    <p>One tap — shows progress</p>
+                </div>
+                <div class="step">
+                    <div class="num">5</div>
+                    <h4>Resume</h4>
+                    <p>Auto‑saves every 5 seconds</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ПОДВАЛ ===== -->
+        <footer>
+            <p>
+                <strong>ReadGlide</strong> &bull; Auto‑Scroll Reading &bull;
+                <a href="#">GitHub</a> &bull;
+                <a href="#">Privacy</a>
+            </p>
+            <p style="margin-top: 8px; font-size: 14px;">
+                Built for comfortable reading anywhere.
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
